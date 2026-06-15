@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" id="themeColor" content="#E8F5EE">
+<title>経穴の旅 — 鍼灸 勉強時間クエスト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#3FA177; --tint:#E7F4ED;
+  --accent-soft:rgba(63,161,119,.13); --accent-strong:rgba(63,161,119,.3);
+  --card:#ffffff; --ink:#2b2a27; --ink2:#6f6c66; --ink3:#a8a49c;
+  --line:rgba(0,0,0,.07); --locked:#e7e3da;
+  --serif:'Shippori Mincho','Hiragino Mincho ProN',serif;
+  --sans:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:var(--sans);background:var(--tint);color:var(--ink);line-height:1.6;
+  transition:background-color .7s ease;-webkit-font-smoothing:antialiased;font-size:15px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:16px 4px 10px;background:linear-gradient(var(--tint) 78%,transparent)}
+.brand .t{font-family:var(--serif);font-weight:700;font-size:21px;letter-spacing:.1em}
+.brand .s{font-size:10px;color:var(--ink3);letter-spacing:.32em;margin-top:1px}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.7);
+  color:var(--ink2);font-size:19px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.icon-btn:active{transform:scale(.94)}
+main{padding-top:4px}
+.card{background:var(--card);border-radius:20px;padding:18px;border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(0,0,0,.03),0 10px 26px rgba(0,0,0,.045);margin-bottom:14px}
+.hero{background:linear-gradient(165deg,var(--tint),var(--card) 72%);border:1px solid var(--line);
+  border-radius:26px;padding:20px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.05)}
+.row{display:flex;align-items:center}.between{justify-content:space-between}.gap{gap:10px}
+.muted{color:var(--ink2)}.tiny{font-size:12px;color:var(--ink3)}.small{font-size:13px;color:var(--ink2)}
+.rank-badge{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;
+  font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;letter-spacing:.08em}
+.big-num{font-family:var(--serif);font-weight:700;color:var(--accent);font-size:42px;line-height:1;letter-spacing:.02em}
+.unit{font-size:14px;color:var(--ink2);font-weight:500}
+.bar{height:9px;background:var(--locked);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .6s ease}
+.chip{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.06em}
+.sec-title{font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.06em;margin:2px 0 10px;color:var(--ink)}
+.merid-name{font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:.04em}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 4px}
+.dot{width:13px;height:13px;border-radius:50%;background:var(--locked);cursor:pointer;transition:transform .15s,background .3s}
+.dot.on{background:var(--accent)}
+.dot.next{box-shadow:0 0 0 3px var(--accent-soft);background:var(--accent-strong);animation:pulse 1.6s infinite}
+.dot:active{transform:scale(1.4)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px var(--accent-soft)}50%{box-shadow:0 0 0 6px var(--accent-soft)}}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.metric .v{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.1;margin-top:4px}
+.metric .v.accent{color:var(--accent)}
+.btn{width:100%;border:none;border-radius:18px;padding:16px;font-family:var(--sans);font-weight:700;font-size:16px;
+  background:var(--accent);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 8px 22px var(--accent-strong);letter-spacing:.04em}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.sm{padding:9px 14px;font-size:13px;border-radius:12px;width:auto;box-shadow:none}
+.btn.dashed{background:transparent;color:var(--ink2);border:1.5px dashed var(--accent-strong);box-shadow:none;font-weight:500}
+.subj{display:flex;align-items:center;gap:10px;padding:13px 4px;border-bottom:1px solid var(--line)}
+.subj:last-child{border-bottom:none}
+.subj .nm{flex:1;font-weight:500}
+.subj .tm{font-size:12px;color:var(--ink2);font-feature-settings:"tnum"}
+.year-h{font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.1em;color:var(--ink2);margin:18px 2px 2px}
+.dotmini{width:9px;height:9px;border-radius:50%;flex:none}
+.merid-row{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.merid-row:last-child{border-bottom:none}
+.merid-row .info{flex:1;min-width:0}
+.merid-row .nm{font-weight:700;font-family:var(--serif);letter-spacing:.04em}
+.merid-row .bar{margin-top:6px}
+.rank-row{display:flex;align-items:center;gap:12px;padding:11px 2px;opacity:.5}
+.rank-row.done{opacity:1}.rank-row.cur{opacity:1}
+.rank-dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--locked);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink3);flex:none;background:var(--card)}
+.rank-row.done .rank-dot{background:var(--accent);border-color:var(--accent);color:#fff}
+.rank-row.cur .rank-dot{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding-top:8px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:flex-end;height:100%}
+.chart .colbar{width:70%;max-width:26px;background:var(--accent);border-radius:6px 6px 3px 3px;min-height:3px;transition:height .5s}
+.chart .colbar.empty{background:var(--locked)}
+.chart .lbl{font-size:10px;color:var(--ink3)}
+.sess{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.sess:last-child{border-bottom:none}.sess .x{color:var(--ink3);font-size:18px;cursor:pointer;padding:2px 6px}
+nav#nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;max-width:480px;margin:0 auto;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+nav .nv{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--ink3);cursor:pointer;font-weight:500}
+nav .nv i{font-size:22px}
+nav .nv.active{color:var(--accent)}
+.banner{display:none;align-items:center;gap:10px;background:var(--accent);color:#fff;border-radius:16px;
+  padding:12px 14px;margin-bottom:12px;box-shadow:0 8px 22px var(--accent-strong)}
+.banner.show{display:flex}
+.banner .t{flex:1;min-width:0}.banner .nm{font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.banner .clk{font-family:var(--serif);font-size:22px;font-weight:700;font-feature-settings:"tnum"}
+.banner .stop{background:rgba(255,255,255,.22);border:none;color:#fff;font-weight:700;padding:9px 14px;border-radius:12px;cursor:pointer;font-family:var(--sans)}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(20,18,15,.42);align-items:flex-end;justify-content:center}
+.modal.show{display:flex;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:var(--card);width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:22px 20px calc(26px + env(safe-area-inset-bottom));
+  max-height:88vh;overflow:auto;animation:up .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px)}}
+.sheet h3{font-family:var(--serif);font-weight:700;font-size:18px;margin:0 0 4px;letter-spacing:.04em}
+.field{margin:14px 0}
+label.lab{display:block;font-size:12px;color:var(--ink2);font-weight:500;margin-bottom:6px}
+select,input[type=number],input[type=text]{width:100%;font-family:var(--sans);font-size:16px;padding:12px 14px;
+  border:1px solid var(--line);border-radius:14px;background:#faf9f6;color:var(--ink)}
+select:focus,input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.ptgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:8px}
+.pt{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;background:#faf9f6;opacity:.45}
+.pt.on{opacity:1;background:var(--accent-soft);border-color:var(--accent-strong)}
+.pt .pn{font-size:10px;color:var(--ink3)}.pt b{display:block;font-size:14px}.pt small{font-size:10px;color:var(--ink2)}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(104px + env(safe-area-inset-bottom));
+  z-index:60;background:rgba(30,28,24,.94);color:#fff;padding:12px 18px;border-radius:16px;font-size:13px;font-weight:500;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:90%;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast b{color:#fff;font-weight:700}
+.hr{height:1px;background:var(--line);margin:16px 0}
+a.lk{color:var(--accent);cursor:pointer}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="t">経穴の旅</div><div class="s">KEIKETSU NO TABI</div></div>
+    <button class="icon-btn" data-action="settings" aria-label="設定">⚙</button>
+  </header>
+  <div id="banner" class="banner"></div>
+  <main id="view"></main>
+</div>
+<nav id="nav"></nav>
+<div id="modal" class="modal"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+"use strict";
+
+/* ===== 経絡・経穴データ（標準361穴・流注順） ===== */
+const MERIDIANS = [
+{id:'LU',full:'手太陰肺経',name:'肺経',yomi:'はいけい',zo:'肺',gyo:'金',c:'#8C8A82',t:'#F4F1EB',pts:[['中府','ちゅうふ'],['雲門','うんもん'],['天府','てんぷ'],['侠白','きょうはく'],['尺沢','しゃくたく'],['孔最','こうさい'],['列欠','れっけつ'],['経渠','けいきょ'],['太淵','たいえん'],['魚際','ぎょさい'],['少商','しょうしょう']]},
+{id:'LI',full:'手陽明大腸経',name:'大腸経',yomi:'だいちょうけい',zo:'大腸',gyo:'金',c:'#8C8A82',t:'#F4F1EB',pts:[['商陽','しょうよう'],['二間','じかん'],['三間','さんかん'],['合谷','ごうこく'],['陽渓','ようけい'],['偏歴','へんれき'],['温溜','おんる'],['下廉','げれん'],['上廉','じょうれん'],['手三里','てさんり'],['曲池','きょくち'],['肘髎','ちゅうりょう'],['手五里','てごり'],['臂臑','ひじゅ'],['肩髃','けんぐう'],['巨骨','ここつ'],['天鼎','てんてい'],['扶突','ふとつ'],['禾髎','かりょう'],['迎香','げいこう']]},
+{id:'ST',full:'足陽明胃経',name:'胃経',yomi:'いけい',zo:'胃',gyo:'土',c:'#C98A2E',t:'#FBF2E1',pts:[['承泣','しょうきゅう'],['四白','しはく'],['巨髎','こりょう'],['地倉','ちそう'],['大迎','だいげい'],['頬車','きょうしゃ'],['下関','げかん'],['頭維','ずい'],['人迎','じんげい'],['水突','すいとつ'],['気舎','きしゃ'],['欠盆','けつぼん'],['気戸','きこ'],['庫房','こぼう'],['屋翳','おくえい'],['膺窓','ようそう'],['乳中','にゅうちゅう'],['乳根','にゅうこん'],['不容','ふよう'],['承満','しょうまん'],['梁門','りょうもん'],['関門','かんもん'],['太乙','たいいつ'],['滑肉門','かつにくもん'],['天枢','てんすう'],['外陵','がいりょう'],['大巨','だいこ'],['水道','すいどう'],['帰来','きらい'],['気衝','きしょう'],['髀関','ひかん'],['伏兎','ふくと'],['陰市','いんし'],['梁丘','りょうきゅう'],['犢鼻','とくび'],['足三里','あしさんり'],['上巨虚','じょうこきょ'],['条口','じょうこう'],['下巨虚','げこきょ'],['豊隆','ほうりゅう'],['解渓','かいけい'],['衝陽','しょうよう'],['陥谷','かんこく'],['内庭','ないてい'],['厲兌','れいだ']]},
+{id:'SP',full:'足太陰脾経',name:'脾経',yomi:'ひけい',zo:'脾',gyo:'土',c:'#C98A2E',t:'#FBF2E1',pts:[['隠白','いんぱく'],['大都','だいと'],['太白','たいはく'],['公孫','こうそん'],['商丘','しょうきゅう'],['三陰交','さんいんこう'],['漏谷','ろうこく'],['地機','ちき'],['陰陵泉','いんりょうせん'],['血海','けっかい'],['箕門','きもん'],['衝門','しょうもん'],['府舎','ふしゃ'],['腹結','ふっけつ'],['大横','だいおう'],['腹哀','ふくあい'],['食竇','しょくとく'],['天渓','てんけい'],['胸郷','きょうきょう'],['周栄','しゅうえい'],['大包','だいほう']]},
+{id:'HT',full:'手少陰心経',name:'心経',yomi:'しんけい',zo:'心',gyo:'火',c:'#D75A4A',t:'#FBECE9',pts:[['極泉','きょくせん'],['青霊','せいれい'],['少海','しょうかい'],['霊道','れいどう'],['通里','つうり'],['陰郄','いんげき'],['神門','しんもん'],['少府','しょうふ'],['少衝','しょうしょう']]},
+{id:'SI',full:'手太陽小腸経',name:'小腸経',yomi:'しょうちょうけい',zo:'小腸',gyo:'火',c:'#D75A4A',t:'#FBECE9',pts:[['少沢','しょうたく'],['前谷','ぜんこく'],['後渓','こうけい'],['腕骨','わんこつ'],['陽谷','ようこく'],['養老','ようろう'],['支正','しせい'],['小海','しょうかい'],['肩貞','けんてい'],['臑兪','じゅゆ'],['天宗','てんそう'],['秉風','へいふう'],['曲垣','きょくえん'],['肩外兪','けんがいゆ'],['肩中兪','けんちゅうゆ'],['天窓','てんそう'],['天容','てんよう'],['顴髎','けんりょう'],['聴宮','ちょうきゅう']]},
+{id:'BL',full:'足太陽膀胱経',name:'膀胱経',yomi:'ぼうこうけい',zo:'膀胱',gyo:'水',c:'#3D6CA8',t:'#E9F1FA',pts:[['睛明','せいめい'],['攅竹','さんちく'],['眉衝','びしょう'],['曲差','きょくさ'],['五処','ごしょ'],['承光','しょうこう'],['通天','つうてん'],['絡却','らっきゃく'],['玉枕','ぎょくちん'],['天柱','てんちゅう'],['大杼','だいじょ'],['風門','ふうもん'],['肺兪','はいゆ'],['厥陰兪','けっちんゆ'],['心兪','しんゆ'],['督兪','とくゆ'],['膈兪','かくゆ'],['肝兪','かんゆ'],['胆兪','たんゆ'],['脾兪','ひゆ'],['胃兪','いゆ'],['三焦兪','さんしょうゆ'],['腎兪','じんゆ'],['気海兪','きかいゆ'],['大腸兪','だいちょうゆ'],['関元兪','かんげんゆ'],['小腸兪','しょうちょうゆ'],['膀胱兪','ぼうこうゆ'],['中膂兪','ちゅうりょゆ'],['白環兪','はっかんゆ'],['上髎','じょうりょう'],['次髎','じりょう'],['中髎','ちゅうりょう'],['下髎','げりょう'],['会陽','えよう'],['承扶','しょうふ'],['殷門','いんもん'],['浮郄','ふげき'],['委陽','いよう'],['委中','いちゅう'],['附分','ふぶん'],['魄戸','はっこ'],['膏肓','こうこう'],['神堂','しんどう'],['譩譆','いき'],['膈関','かくかん'],['魂門','こんもん'],['陽綱','ようこう'],['意舎','いしゃ'],['胃倉','いそう'],['肓門','こうもん'],['志室','ししつ'],['胞肓','ほうこう'],['秩辺','ちっぺん'],['合陽','ごうよう'],['承筋','しょうきん'],['承山','しょうざん'],['飛揚','ひよう'],['跗陽','ふよう'],['崑崙','こんろん'],['僕参','ぼくしん'],['申脈','しんみゃく'],['金門','きんもん'],['京骨','けいこつ'],['束骨','そっこつ'],['足通谷','あしつうこく'],['至陰','しいん']]},
+{id:'KI',full:'足少陰腎経',name:'腎経',yomi:'じんけい',zo:'腎',gyo:'水',c:'#3D6CA8',t:'#E9F1FA',pts:[['湧泉','ゆうせん'],['然谷','ねんこく'],['太渓','たいけい'],['大鐘','だいしょう'],['水泉','すいせん'],['照海','しょうかい'],['復溜','ふくりゅう'],['交信','こうしん'],['築賓','ちくひん'],['陰谷','いんこく'],['横骨','おうこつ'],['大赫','だいかく'],['気穴','きけつ'],['四満','しまん'],['中注','ちゅうちゅう'],['肓兪','こうゆ'],['商曲','しょうきょく'],['石関','せきかん'],['陰都','いんと'],['腹通谷','はらつうこく'],['幽門','ゆうもん'],['歩廊','ほろう'],['神封','しんぽう'],['霊墟','れいきょ'],['神蔵','しんぞう'],['彧中','いくちゅう'],['兪府','ゆふ']]},
+{id:'PC',full:'手厥陰心包経',name:'心包経',yomi:'しんぽうけい',zo:'心包',gyo:'火',c:'#D86E7A',t:'#FBEDF0',pts:[['天池','てんち'],['天泉','てんせん'],['曲沢','きょくたく'],['郄門','げきもん'],['間使','かんし'],['内関','ないかん'],['大陵','だいりょう'],['労宮','ろうきゅう'],['中衝','ちゅうしょう']]},
+{id:'TE',full:'手少陽三焦経',name:'三焦経',yomi:'さんしょうけい',zo:'三焦',gyo:'火',c:'#D86E7A',t:'#FBEDF0',pts:[['関衝','かんしょう'],['液門','えきもん'],['中渚','ちゅうしょ'],['陽池','ようち'],['外関','がいかん'],['支溝','しこう'],['会宗','えそう'],['三陽絡','さんようらく'],['四瀆','しとく'],['天井','てんせい'],['清冷淵','せいれいえん'],['消濼','しょうれき'],['臑会','じゅえ'],['肩髎','けんりょう'],['天髎','てんりょう'],['天牖','てんゆう'],['翳風','えいふう'],['瘈脈','けいみゃく'],['顱息','ろそく'],['角孫','かくそん'],['耳門','じもん'],['和髎','わりょう'],['糸竹空','しちくくう']]},
+{id:'GB',full:'足少陽胆経',name:'胆経',yomi:'たんけい',zo:'胆',gyo:'木',c:'#3FA177',t:'#E7F4ED',pts:[['瞳子髎','どうしりょう'],['聴会','ちょうえ'],['上関','じょうかん'],['頷厭','がんえん'],['懸顱','けんろ'],['懸釐','けんり'],['曲鬢','きょくびん'],['率谷','そっこく'],['天衝','てんしょう'],['浮白','ふはく'],['頭竅陰','あたまきょういん'],['完骨','かんこつ'],['本神','ほんじん'],['陽白','ようはく'],['頭臨泣','あたまりんきゅう'],['目窓','もくそう'],['正営','しょうえい'],['承霊','しょうれい'],['脳空','のうくう'],['風池','ふうち'],['肩井','けんせい'],['淵腋','えんえき'],['輒筋','ちょうきん'],['日月','じつげつ'],['京門','けいもん'],['帯脈','たいみゃく'],['五枢','ごすう'],['維道','いどう'],['居髎','きょりょう'],['環跳','かんちょう'],['風市','ふうし'],['中瀆','ちゅうとく'],['膝陽関','ひざようかん'],['陽陵泉','ようりょうせん'],['陽交','ようこう'],['外丘','がいきゅう'],['光明','こうめい'],['陽輔','ようほ'],['懸鍾','けんしょう'],['丘墟','きゅうきょ'],['足臨泣','あしりんきゅう'],['地五会','ちごえ'],['侠渓','きょうけい'],['足竅陰','あしきょういん']]},
+{id:'LR',full:'足厥陰肝経',name:'肝経',yomi:'かんけい',zo:'肝',gyo:'木',c:'#3FA177',t:'#E7F4ED',pts:[['大敦','だいとん'],['行間','こうかん'],['太衝','たいしょう'],['中封','ちゅうほう'],['蠡溝','れいこう'],['中都','ちゅうと'],['膝関','しつかん'],['曲泉','きょくせん'],['陰包','いんぽう'],['足五里','あしごり'],['陰廉','いんれん'],['急脈','きゅうみゃく'],['章門','しょうもん'],['期門','きもん']]},
+{id:'GV',full:'督脈',name:'督脈',yomi:'とくみゃく',zo:'督脈',gyo:'奇経',c:'#6E5FB0',t:'#F0EDFA',pts:[['長強','ちょうきょう'],['腰兪','ようゆ'],['腰陽関','こしようかん'],['命門','めいもん'],['懸枢','けんすう'],['脊中','せきちゅう'],['中枢','ちゅうすう'],['筋縮','きんしゅく'],['至陽','しよう'],['霊台','れいだい'],['神道','しんどう'],['身柱','しんちゅう'],['陶道','とうどう'],['大椎','だいつい'],['瘂門','あもん'],['風府','ふうふ'],['脳戸','のうこ'],['強間','きょうかん'],['後頂','ごちょう'],['百会','ひゃくえ'],['前頂','ぜんちょう'],['顖会','しんえ'],['上星','じょうせい'],['神庭','しんてい'],['素髎','そりょう'],['水溝','すいこう'],['兌端','だたん'],['齦交','ぎんこう']]},
+{id:'CV',full:'任脈',name:'任脈',yomi:'にんみゃく',zo:'任脈',gyo:'奇経',c:'#C2557E',t:'#FAEBF1',pts:[['会陰','えいん'],['曲骨','きょっこつ'],['中極','ちゅうきょく'],['関元','かんげん'],['石門','せきもん'],['気海','きかい'],['陰交','いんこう'],['神闕','しんけつ'],['水分','すいぶん'],['下脘','げかん'],['建里','けんり'],['中脘','ちゅうかん'],['上脘','じょうかん'],['巨闕','こけつ'],['鳩尾','きゅうび'],['中庭','ちゅうてい'],['膻中','だんちゅう'],['玉堂','ぎょくどう'],['紫宮','しきゅう'],['華蓋','かがい'],['璇璣','せんき'],['天突','てんとつ'],['廉泉','れんせん'],['承漿','しょうしょう']]}
+];
+
+const TOTAL_TSUBO = MERIDIANS.reduce((a,m)=>a+m.pts.length,0); /* 361 */
+/* 各経絡の開始通し番号（0始まり）を計算 */
+let _acc=0; MERIDIANS.forEach(m=>{m.start=_acc;_acc+=m.pts.length;});
+
+const RANKS=[
+ {name:'見習い',h:0,d:'旅のはじまり'},
+ {name:'初伝',h:10,d:'気が巡り出した'},
+ {name:'中伝',h:25,d:'経絡に親しむ'},
+ {name:'奥伝',h:50,d:'旅も折り返し'},
+ {name:'達人',h:75,d:'熟練の域へ'},
+ {name:'皆伝',h:96,d:'全経穴を制す'}
+];
+
+const DEFAULT_SUBJECTS=[
+ {id:'s01',name:'解剖学',year:'1'},
+ {id:'s02',name:'生理学',year:'1'},
+ {id:'s03',name:'衛生学・公衆衛生学',year:'1'},
+ {id:'s04',name:'東洋医学概論',year:'1'},
+ {id:'s05',name:'経絡経穴概論',year:'1'},
+ {id:'s06',name:'基礎実技（はり・きゅう）',year:'1'},
+ {id:'s07',name:'病理学概論',year:'2'},
+ {id:'s08',name:'臨床医学総論',year:'2'},
+ {id:'s09',name:'はり理論',year:'2'},
+ {id:'s10',name:'きゅう理論',year:'2'},
+ {id:'s11',name:'関係法規',year:'2'},
+ {id:'s12',name:'東洋医学臨床論',year:'2'},
+ {id:'s13',name:'臨床医学各論',year:'3'},
+ {id:'s14',name:'リハビリテーション医学',year:'3'},
+ {id:'s15',name:'医療概論',year:'3'},
+ {id:'s16',name:'臨床実習',year:'3'},
+ {id:'s17',name:'国家試験対策',year:'3'}
+];
+const YEAR_LABELS={'1':'1年生','2':'2年生','3':'3年生','free':'自由科目'};
+const YEAR_ORDER=['1','2','3','free'];
+
+/* ===== 状態管理 ===== */
+const KEY='keiketsu_no_tabi_v1';
+let S=load();
+let currentTab='home';
+
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){const o=JSON.parse(raw);return normalize(o);}
+  }catch(e){}
+  return normalize({});
+}
+function normalize(o){
+  o.sessions=Array.isArray(o.sessions)?o.sessions:[];
+  o.subjects=Array.isArray(o.subjects)&&o.subjects.length?o.subjects:DEFAULT_SUBJECTS.map(s=>({...s,custom:false}));
+  o.timer=o.timer||null;
+  o.settings=Object.assign({minPer:16,dailyGoal:30,revealAll:false},o.settings||{});
+  o.celTsubo=o.celTsubo||0;
+  o.created=o.created||Date.now();
+  return o;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ===== 計算ロジック ===== */
+const minPer=()=>S.settings.minPer||16;
+const committedMin=()=>S.sessions.reduce((a,s)=>a+s.min,0);
+const runningMin=()=>S.timer?(Date.now()-S.timer.start)/60000:0;
+const totalMin=()=>committedMin()+runningMin();
+function openedCount(min){return Math.min(TOTAL_TSUBO,Math.floor(min/minPer()));}
+function locate(idx){ /* 1始まりの通し番号 → 経絡と経穴 */
+  if(idx<1)return null;
+  for(const m of MERIDIANS){if(idx<=m.start+m.pts.length){const pi=idx-m.start-1;return{m,pi,pt:m.pts[pi]};}}
+  return null;
+}
+function currentMeridian(opened){
+  const next=Math.min(opened+1,TOTAL_TSUBO);
+  const loc=locate(opened>=TOTAL_TSUBO?TOTAL_TSUBO:next);
+  return loc?loc.m:MERIDIANS[0];
+}
+function meridianOpened(m,opened){return Math.max(0,Math.min(m.pts.length,opened-m.start));}
+function rankFor(h){let r=RANKS[0],i=0;RANKS.forEach((x,k)=>{if(h>=x.h){r=x;i=k;}});return{rank:r,idx:i,next:RANKS[i+1]||null};}
+
+function dateStr(ts){const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function todayMin(){const t=dateStr(Date.now());return S.sessions.filter(s=>dateStr(s.ts)===t).reduce((a,s)=>a+s.min,0)+(S.timer&&dateStr(S.timer.start)===t?runningMin():0);}
+function activeDays(){return [...new Set(S.sessions.map(s=>dateStr(s.ts)))];}
+function streak(){
+  const set=new Set(activeDays());
+  if(!set.size)return 0;
+  let d=new Date();let count=0;
+  const k=dt=>dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+  if(!set.has(k(d))){d.setDate(d.getDate()-1);if(!set.has(k(d)))return 0;}
+  while(set.has(k(d))){count++;d.setDate(d.getDate()-1);}
+  return count;
+}
+function longestStreak(){
+  const days=activeDays().sort();if(!days.length)return 0;
+  let best=1,cur=1;
+  for(let i=1;i<days.length;i++){
+    const prev=new Date(days[i-1]),now=new Date(days[i]);
+    const diff=Math.round((now-prev)/86400000);
+    if(diff===1)cur++;else cur=1;
+    if(cur>best)best=cur;
+  }
+  return best;
+}
+function subjTotals(){const m={};S.sessions.forEach(s=>{m[s.sid]=(m[s.sid]||0)+s.min;});return m;}
+function completedMeridians(opened){return MERIDIANS.filter(m=>meridianOpened(m,opened)>=m.pts.length).length;}
+
+/* ===== 表示ヘルパ ===== */
+function fmtHM(min){min=Math.round(min);const h=Math.floor(min/60),m=min%60;if(h&&m)return h+'時間'+m+'分';if(h)return h+'時間';return m+'分';}
+function fmtClock(min){const s=Math.floor(min*60);const hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function hexRgb(h){h=h.replace('#','');return{r:parseInt(h.slice(0,2),16),g:parseInt(h.slice(2,4),16),b:parseInt(h.slice(4,6),16)};}
+
+const $=id=>document.getElementById(id);
+function applyTheme(m){
+  const r=document.documentElement.style;const {r:R,g:G,b:B}=hexRgb(m.c);
+  r.setProperty('--accent',m.c);r.setProperty('--tint',m.t);
+  r.setProperty('--accent-soft','rgba('+R+','+G+','+B+',.13)');
+  r.setProperty('--accent-strong','rgba('+R+','+G+','+B+',.3)');
+  $('themeColor').setAttribute('content',m.t);
+}
+
+/* ===== レンダリング ===== */
+function render(){renderBanner();renderView();renderNav();}
+
+function renderView(){
+  const opened=openedCount(totalMin());
+  const cm=currentMeridian(opened);
+  applyTheme(cm);
+  const v=$('view');
+  if(currentTab==='home')v.innerHTML=viewHome(opened,cm);
+  else if(currentTab==='records')v.innerHTML=viewRecords(opened);
+  else if(currentTab==='subjects')v.innerHTML=viewSubjects();
+  else if(currentTab==='journey')v.innerHTML=viewJourney(opened);
+}
+
+function viewHome(opened,cm){
+  const tm=totalMin();const h=tm/60;const {rank,next}=rankFor(h);
+  const toNext=next?Math.max(0,next.h-h):0;
+  const pct=next?Math.min(100,((h-rank.h)/(next.h-rank.h))*100):100;
+  const mo=meridianOpened(cm,opened);
+  const dots=cm.pts.map((p,i)=>{
+    const gi=cm.start+i+1;const on=gi<=opened;const nx=gi===opened+1;
+    return '<span class="dot'+(on?' on':'')+(nx?' next':'')+'" data-action="peek" data-gi="'+gi+'"></span>';
+  }).join('');
+  const last=opened>0?locate(opened):null;
+  const restMin=Math.ceil(minPer()-(tm%minPer()));
+  const nextPt=opened<TOTAL_TSUBO?locate(opened+1):null;
+  const st=streak();const td=todayMin();const goal=S.settings.dailyGoal;
+  const goalPct=goal?Math.min(100,td/goal*100):0;
+  return ''+
+  '<div class="hero">'+
+    '<div class="row between"><span class="rank-badge">段位・'+rank.name+'</span>'+
+      '<span class="tiny">'+esc(rank.d)+'</span></div>'+
+    '<div class="row gap" style="align-items:baseline;margin-top:14px"><span class="small">貯まった気</span></div>'+
+    '<div class="row between" style="align-items:baseline;margin-top:2px">'+
+      '<div><span class="big-num">'+h.toFixed(1)+'</span> <span class="unit">時間</span></div>'+
+      '<div class="tiny">'+(next?('次の段位「'+next.name+'」まで '+toNext.toFixed(1)+'h'):'最高位 皆伝！')+'</div>'+
+    '</div>'+
+    '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+  '</div>'+
+  '<div class="card">'+
+    '<div class="row between"><div>'+
+      '<div class="merid-name" style="color:'+cm.c+'">'+cm.name+'</div>'+
+      '<div class="tiny">'+esc(cm.full)+' ・ '+cm.yomi+'</div></div>'+
+      '<span class="chip" style="background:'+cm.t+';color:'+cm.c+'">'+cm.gyo+'</span></div>'+
+    '<div class="row between" style="margin-top:10px"><span class="small">旅の途中</span>'+
+      '<span class="small" style="color:'+cm.c+';font-weight:700">'+mo+' / '+cm.pts.length+' 穴</span></div>'+
+    '<div class="dots">'+dots+'</div>'+
+    '<div class="tiny" style="margin-top:8px">'+
+      (last?('直前に開いた穴：<b style="color:var(--ink)">'+last.pt[0]+'（'+last.pt[1]+'）</b>'):'まだ穴は開いていません。旅の出発点に立っています。')+
+    '</div>'+
+    (nextPt?'<div class="tiny" style="margin-top:3px">あと約 <b style="color:var(--ink)">'+restMin+'分</b> で『'+nextPt.pt[0]+'』が開きます</div>':'<div class="tiny" style="margin-top:3px">全'+TOTAL_TSUBO+'穴を開きました。皆伝の道、見事です。</div>')+
+  '</div>'+
+  '<div class="metrics">'+
+    '<div class="metric"><div class="tiny">🔥 連続記録</div><div class="v">'+st+'<span class="unit"> 日</span></div></div>'+
+    '<div class="metric"><div class="tiny">⏱ 今日の気</div><div class="v accent">'+fmtHM(td)+'</div>'+
+      '<div class="bar" style="margin-top:8px"><i style="width:'+goalPct+'%"></i></div>'+
+      '<div class="tiny" style="margin-top:5px">目標 '+goal+'分</div></div>'+
+  '</div>'+
+  '<button class="btn" data-action="record">▶ 勉強を記録して気を巡らせる</button>';
+}
+
+function viewRecords(opened){
+  const tm=committedMin();
+  /* 直近7日棒グラフ */
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d);}
+  const byday={};S.sessions.forEach(s=>{const k=dateStr(s.ts);byday[k]=(byday[k]||0)+s.min;});
+  const vals=days.map(d=>byday[dateStr(d.getTime())]||0);
+  const max=Math.max(60,...vals);
+  const wd=['日','月','火','水','木','金','土'];
+  const chart=days.map((d,i)=>{
+    const v=vals[i];const hpx=Math.max(3,v/max*100);const today=i===6;
+    return '<div class="col"><div class="tiny" style="font-feature-settings:tnum">'+(v?Math.round(v):'')+'</div>'+
+      '<div class="colbar'+(v?'':' empty')+'" style="height:'+hpx+'%'+(today?';opacity:1':'')+'"></div>'+
+      '<div class="lbl">'+wd[d.getDay()]+'</div></div>';
+  }).join('');
+  /* 直近セッション */
+  const recent=[...S.sessions].sort((a,b)=>b.ts-a.ts).slice(0,25);
+  const sname=id=>{const s=S.subjects.find(x=>x.id===id);return s?s.name:'（削除された科目）';};
+  const list=recent.length?recent.map(s=>{
+    const d=new Date(s.ts);const dd=(d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    return '<div class="sess"><div style="flex:1"><div style="font-weight:500">'+esc(sname(s.sid))+'</div>'+
+      '<div class="tiny">'+dd+'</div></div><div class="small" style="font-weight:700">'+fmtHM(s.min)+'</div>'+
+      '<div class="x" data-action="del-sess" data-id="'+s.id+'">×</div></div>';
+  }).join(''):'<div class="tiny center" style="padding:18px 0">まだ記録がありません。ホームから記録してみましょう。</div>';
+  return ''+
+  '<div class="metrics">'+
+    '<div class="metric"><div class="tiny">総学習時間</div><div class="v accent">'+fmtHM(tm)+'</div></div>'+
+    '<div class="metric"><div class="tiny">開いた経穴</div><div class="v">'+opened+'<span class="unit"> / '+TOTAL_TSUBO+'</span></div></div>'+
+  '</div>'+
+  '<div class="card"><div class="sec-title">この7日間</div><div class="chart">'+chart+'</div></div>'+
+  '<div class="card"><div class="sec-title">最近の記録</div>'+list+'</div>';
+}
+
+function viewSubjects(){
+  const tot=subjTotals();
+  let html='<div class="card">';
+  YEAR_ORDER.forEach(y=>{
+    const subs=S.subjects.filter(s=>s.year===y);
+    if(!subs.length)return;
+    html+='<div class="year-h">'+YEAR_LABELS[y]+'</div>';
+    subs.forEach(s=>{
+      const t=tot[s.id]||0;
+      html+='<div class="subj"><span class="dotmini" style="background:'+(t?'var(--accent)':'var(--locked)')+'"></span>'+
+        '<span class="nm" data-action="record" data-sid="'+s.id+'">'+esc(s.name)+'</span>'+
+        '<span class="tm">'+(t?fmtHM(t):'—')+'</span>'+
+        (s.custom?'<span class="x" data-action="del-subj" data-id="'+s.id+'" style="color:var(--ink3);cursor:pointer;padding:0 4px">×</span>':'')+
+        '</div>';
+    });
+  });
+  html+='</div>';
+  html+='<button class="btn dashed" data-action="add-subj">＋ 自由科目を追加（中医学・漢方・開業準備…）</button>';
+  return html;
+}
+
+function viewJourney(opened){
+  const h=committedMin()/60;const {rank,idx}=rankFor(h);
+  const ladder=RANKS.map((r,i)=>{
+    const done=i<idx,cur=i===idx;
+    return '<div class="rank-row '+(done?'done':'')+' '+(cur?'cur':'')+'"><div class="rank-dot">'+(done?'✓':(i+1))+'</div>'+
+      '<div style="flex:1"><div style="font-weight:700;font-family:var(--serif)">'+r.name+'</div><div class="tiny">'+esc(r.d)+'</div></div>'+
+      '<div class="tiny">'+r.h+'h〜</div></div>';
+  }).join('');
+  const rows=MERIDIANS.map((m,i)=>{
+    const mo=meridianOpened(m,opened);const pct=mo/m.pts.length*100;const comp=mo>=m.pts.length;
+    return '<div class="merid-row" data-action="show-merid" data-mi="'+i+'">'+
+      '<span class="dotmini" style="width:11px;height:11px;background:'+m.c+'"></span>'+
+      '<div class="info"><div class="row between"><span class="nm">'+m.name+'<span class="tiny" style="font-weight:400"> '+m.yomi+'</span></span>'+
+        '<span class="tiny">'+mo+'/'+m.pts.length+(comp?' ✓':'')+'</span></div>'+
+        '<div class="bar"><i style="width:'+pct+'%;background:'+m.c+'"></i></div></div></div>';
+  }).join('');
+  return ''+
+  '<div class="metrics">'+
+    '<div class="metric"><div class="tiny">開いた経穴</div><div class="v accent">'+opened+'<span class="unit"> / '+TOTAL_TSUBO+'</span></div></div>'+
+    '<div class="metric"><div class="tiny">制覇した経絡</div><div class="v">'+completedMeridians(opened)+'<span class="unit"> / 14</span></div></div>'+
+    '<div class="metric"><div class="tiny">総学習時間</div><div class="v">'+fmtHM(committedMin())+'</div></div>'+
+    '<div class="metric"><div class="tiny">最高連続記録</div><div class="v">'+longestStreak()+'<span class="unit"> 日</span></div></div>'+
+  '</div>'+
+  '<div class="card"><div class="sec-title">段位への道</div>'+ladder+'</div>'+
+  '<div class="card"><div class="sec-title">十四経の旅路（タップで経穴一覧）</div>'+rows+'</div>';
+}
+
+function renderNav(){
+  const tabs=[['home','旅','ti-route'],['records','記録','ti-chart-bar'],['subjects','科目','ti-books'],['journey','段位','ti-trophy']];
+  const ic={home:'🧭',records:'📊',subjects:'📚',journey:'🏅'};
+  $('nav').innerHTML=tabs.map(t=>'<div class="nv'+(currentTab===t[0]?' active':'')+'" data-action="nav" data-tab="'+t[0]+'"><i style="font-style:normal;font-size:22px">'+ic[t[0]]+'</i>'+t[1]+'</div>').join('');
+}
+
+function renderBanner(){
+  const b=$('banner');
+  if(S.timer){
+    const s=S.subjects.find(x=>x.id===S.timer.sid);
+    b.className='banner show';
+    b.innerHTML='<div class="t"><div class="tiny" style="color:rgba(255,255,255,.8)">計測中</div>'+
+      '<div class="nm">'+esc(s?s.name:'勉強')+'</div></div>'+
+      '<div class="clk" id="bnTime">'+fmtClock(runningMin())+'</div>'+
+      '<button class="stop" data-action="stop-timer">停止</button>';
+  }else{b.className='banner';b.innerHTML='';}
+}
+
+/* ===== モーダル ===== */
+const modal=()=>$('modal');
+function openModal(html){modal().innerHTML='<div class="sheet">'+html+'</div>';modal().className='modal show';}
+function closeModal(){modal().className='modal';modal().innerHTML='';}
+
+function recordModal(preSid){
+  const groups=YEAR_ORDER.map(y=>{
+    const subs=S.subjects.filter(s=>s.year===y);if(!subs.length)return '';
+    return '<optgroup label="'+YEAR_LABELS[y]+'">'+subs.map(s=>'<option value="'+s.id+'"'+(s.id===preSid?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</optgroup>';
+  }).join('');
+  openModal(
+    '<h3>勉強を記録する</h3><div class="tiny">'+minPer()+'分ごとに経穴がひとつ開きます。</div>'+
+    '<div class="field"><label class="lab">科目を選ぶ</label><select id="recSubject">'+groups+'</select></div>'+
+    '<div class="field"><button class="btn" data-action="start-timer">▶ タイマーで計測を始める</button></div>'+
+    '<div class="hr"></div>'+
+    '<div class="field"><label class="lab">または、勉強した時間を手で追加（分）</label>'+
+      '<div class="row gap"><input type="number" id="recMin" min="1" inputmode="numeric" placeholder="例）45" style="flex:1">'+
+      '<button class="btn sm" data-action="manual-add" style="background:var(--accent);color:#fff">追加</button></div></div>'+
+    '<div class="row gap" style="margin-top:6px;flex-wrap:wrap">'+
+      [15,30,45,60,90].map(n=>'<button class="btn sm ghost" data-action="quick-add" data-min="'+n+'">+'+n+'分</button>').join('')+'</div>'+
+    '<div class="field"><button class="btn ghost" data-action="close-modal">閉じる</button></div>'
+  );
+}
+
+function meridModal(mi){
+  const m=MERIDIANS[mi];const opened=openedCount(totalMin());const mo=meridianOpened(m,opened);
+  const reveal=S.settings.revealAll;
+  const grid=m.pts.map((p,i)=>{
+    const on=(m.start+i+1)<=opened;const show=on||reveal;
+    return '<div class="pt'+(on?' on':'')+'"><div class="pn">'+m.id+' '+(i+1)+'</div><b>'+(show?p[0]:'？')+'</b><small>'+(show?p[1]:'')+'</small></div>';
+  }).join('');
+  openModal(
+    '<h3 style="color:'+m.c+'">'+m.name+' <span class="tiny" style="font-weight:400">'+esc(m.full)+'</span></h3>'+
+    '<div class="row between gap" style="margin-top:2px"><div class="tiny">'+m.yomi+' ・ 五行：'+m.gyo+' ・ '+mo+'/'+m.pts.length+'穴 開穴</div>'+
+      '<button class="btn sm ghost" data-action="toggle-reveal" data-mi="'+mi+'" style="flex:none">'+(reveal?'開いた穴のみ':'🔍 すべて表示')+'</button></div>'+
+    '<div class="ptgrid">'+grid+'</div>'+
+    '<div class="field"><button class="btn ghost" data-action="close-modal">閉じる</button></div>'
+  );
+}
+
+function addSubjModal(){
+  openModal(
+    '<h3>自由科目を追加</h3><div class="tiny">国試科目になくても、勉強したものは何でも気になります。</div>'+
+    '<div class="field"><label class="lab">科目名</label><input type="text" id="newSubjName" placeholder="例）中医学 / 漢方 / 開業準備 / 英語"></div>'+
+    '<div class="field"><label class="lab">分類</label><select id="newSubjYear">'+
+      YEAR_ORDER.map(y=>'<option value="'+y+'"'+(y==='free'?' selected':'')+'>'+YEAR_LABELS[y]+'</option>').join('')+'</select></div>'+
+    '<div class="field"><button class="btn" data-action="save-subj">追加する</button></div>'+
+    '<div class="field"><button class="btn ghost" data-action="close-modal">閉じる</button></div>'
+  );
+}
+
+function settingsModal(){
+  openModal(
+    '<h3>設定</h3>'+
+    '<div class="field"><label class="lab">1日の学習目標（分）</label><input type="number" id="setGoal" min="5" value="'+S.settings.dailyGoal+'"></div>'+
+    '<div class="field"><label class="lab">経穴ひとつが開くまでの時間（分）</label><input type="number" id="setMinPer" min="1" value="'+S.settings.minPer+'">'+
+      '<div class="tiny" style="margin-top:4px">小さくすると早く開きます。全'+TOTAL_TSUBO+'穴で約 '+(TOTAL_TSUBO*S.settings.minPer/60).toFixed(0)+' 時間。</div></div>'+
+    '<div class="field"><label class="lab">経穴一覧の表示（図鑑モード）</label>'+
+      '<button class="btn ghost" data-action="toggle-reveal-setting">'+(S.settings.revealAll?'✓ すべての経穴を表示中':'開いた穴のみ表示中')+'</button>'+
+      '<div class="tiny" style="margin-top:4px">オンにすると、まだ開いていない穴も一覧・ホームで確認できます（暗記の確認用）。</div></div>'+
+    '<div class="field"><button class="btn" data-action="save-settings">保存する</button></div>'+
+    '<div class="hr"></div>'+
+    '<div class="row gap"><button class="btn sm ghost" data-action="export">バックアップ書き出し</button>'+
+      '<button class="btn sm ghost" data-action="import">読み込み</button></div>'+
+    '<div class="field"><button class="btn sm ghost" data-action="reset" style="color:#c0392b">データを全消去</button></div>'+
+    '<div class="tiny center" style="margin-top:10px">経穴データは標準361穴・流注順。お手元の教科書とご確認ください。</div>'+
+    '<div class="field"><button class="btn ghost" data-action="close-modal">閉じる</button></div>'
+  );
+}
+
+/* ===== 記録・お祝い ===== */
+function addSession(sid,min){
+  if(!sid||!(min>0))return;
+  const prev=S.celTsubo;
+  S.sessions.push({id:uid(),sid,min:Math.round(min),ts:Date.now()});
+  save();
+  celebrate(prev,openedCount(committedMin()));
+}
+function startTimer(sid){if(!sid)return;S.timer={sid,start:Date.now()};save();render();}
+function stopTimer(){
+  if(!S.timer)return;
+  const min=Math.round((Date.now()-S.timer.start)/60000);
+  const sid=S.timer.sid;S.timer=null;
+  if(min>=1){const prev=S.celTsubo;S.sessions.push({id:uid(),sid,min,ts:Date.now()});save();celebrate(prev,openedCount(committedMin()));toast('<b>'+fmtHM(min)+'</b> を記録しました');}
+  else{save();toast('短すぎたので記録しませんでした');}
+  render();
+}
+function celebrate(prev,now){
+  if(now>prev){
+    const loc=locate(now);const delta=now-prev;
+    let msg='『<b>'+loc.pt[0]+'</b>（'+loc.pt[1]+'）』を開きました';
+    if(delta>1)msg+=' <b>+'+delta+'穴</b>';
+    /* 経絡コンプリート判定 */
+    let done=null;
+    MERIDIANS.forEach(m=>{const end=m.start+m.pts.length;if(prev<end&&end<=now)done=m;});
+    if(done)msg='🎉 <b>'+done.name+'</b> を制覇！次の経絡へ進みます';
+    toast(msg);
+  }
+  S.celTsubo=now;save();
+}
+
+/* ===== トースト ===== */
+let toastTimer=null;
+function toast(html){const t=$('toast');t.innerHTML=html;t.className='toast show';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.className='toast',2600);}
+
+/* ===== 入出力 ===== */
+function exportData(){
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='keiketsu-no-tabi-'+dateStr(Date.now())+'.json';a.click();
+}
+function importData(){
+  const inp=document.createElement('input');inp.type='file';inp.accept='application/json';
+  inp.onchange=()=>{const f=inp.files[0];if(!f)return;const rd=new FileReader();
+    rd.onload=()=>{try{S=normalize(JSON.parse(rd.result));save();closeModal();render();toast('読み込みました');}catch(e){toast('ファイルを読めませんでした');}};rd.readAsText(f);};
+  inp.click();
+}
+
+/* ===== イベント ===== */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-action]');if(!el)return;
+  const a=el.dataset.action;
+  if(a==='nav'){currentTab=el.dataset.tab;render();window.scrollTo(0,0);}
+  else if(a==='record')recordModal(el.dataset.sid||null);
+  else if(a==='start-timer'){const sid=$('recSubject').value;closeModal();startTimer(sid);}
+  else if(a==='stop-timer')stopTimer();
+  else if(a==='manual-add'){const sid=$('recSubject').value;const v=parseInt($('recMin').value,10);if(v>0){addSession(sid,v);closeModal();render();}else toast('時間を入れてください');}
+  else if(a==='quick-add'){const sid=$('recSubject').value;addSession(sid,parseInt(el.dataset.min,10));closeModal();render();}
+  else if(a==='add-subj')addSubjModal();
+  else if(a==='save-subj'){const n=$('newSubjName').value.trim();if(!n){toast('科目名を入れてください');return;}S.subjects.push({id:uid(),name:n,year:$('newSubjYear').value,custom:true});save();closeModal();render();toast('「'+esc(n)+'」を追加しました');}
+  else if(a==='del-subj'){if(confirm('この科目を削除しますか？（記録は残ります）')){S.subjects=S.subjects.filter(s=>s.id!==el.dataset.id);save();render();}}
+  else if(a==='del-sess'){if(confirm('この記録を削除しますか？')){S.sessions=S.sessions.filter(s=>s.id!==el.dataset.id);S.celTsubo=Math.min(S.celTsubo,openedCount(committedMin()));save();render();}}
+  else if(a==='show-merid')meridModal(parseInt(el.dataset.mi,10));
+  else if(a==='toggle-reveal'){S.settings.revealAll=!S.settings.revealAll;save();meridModal(parseInt(el.dataset.mi,10));}
+  else if(a==='toggle-reveal-setting'){S.settings.revealAll=!S.settings.revealAll;save();settingsModal();}
+  else if(a==='peek'){const gi=parseInt(el.dataset.gi,10);const opened=openedCount(totalMin());const loc=locate(gi);if(gi<=opened||S.settings.revealAll)toast('<b>'+loc.m.name+' '+(loc.pi+1)+'</b>　'+loc.pt[0]+'（'+loc.pt[1]+'）'+(gi<=opened?'':' ・未開'));else toast('まだ開いていません。あと'+(gi-opened)+'穴');}
+  else if(a==='settings')settingsModal();
+  else if(a==='save-settings'){const g=parseInt($('setGoal').value,10),mp=parseInt($('setMinPer').value,10);if(g>0)S.settings.dailyGoal=g;if(mp>0)S.settings.minPer=mp;S.celTsubo=openedCount(committedMin());save();closeModal();render();toast('保存しました');}
+  else if(a==='export')exportData();
+  else if(a==='import')importData();
+  else if(a==='reset'){if(confirm('すべての記録・科目を消去して初期状態に戻します。よろしいですか？')){localStorage.removeItem(KEY);S=load();closeModal();currentTab='home';render();}}
+  else if(a==='close-modal')closeModal();
+});
+modal().addEventListener('click',e=>{if(e.target===modal())closeModal();});
+
+/* ===== タイマーtick ===== */
+setInterval(()=>{
+  if(S.timer){const bn=$('bnTime');if(bn)bn.textContent=fmtClock(runningMin());if(currentTab==='home')renderView();}
+},1000);
+
+/* ===== 起動 ===== */
+render();
+</script>
+</body>
+</html>
